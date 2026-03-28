@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Optimizer v4.0</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: monospace; overflow: hidden; text-align: center; }
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: black; z-index: 100; padding-top: 50px; }
+        .btn { background: #0f0; color: #000; padding: 20px; border: none; font-weight: bold; margin-top: 40%; cursor: pointer; }
+        .warning { color: red; font-size: 1.5em; display: none; }
+        #logs { text-align: left; padding: 20px; height: 300px; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <h2>KINITO_SAFE SCANNER</h2>
+        <p>Requires System Permissions to Optimize</p>
+        <button class="btn" onclick="startPrank()">GRANT PERMISSIONS & START</button>
+    </div>
+
+    <div id="overlay">
+        <div id="warning-text" class="warning">CRITICAL SYSTEM THREAT DETECTED</div>
+        <div id="logs"></div>
+    </div>
+
+    <script>
+        function startPrank() {
+            // 1. Go Fullscreen (Hidden "Lockdown")
+            document.documentElement.requestFullscreen().catch(() => {});
+            
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('overlay').style.display = 'block';
+
+            // 2. Start Vibration Heartbeat
+            setInterval(() => {
+                navigator.vibrate([200, 100, 200]);
+            }, 3000);
+
+            // 3. Fake Log Generation
+            const logs = [
+                "[INFO] Accessing /system/user_data...",
+                "[WARN] Unauthorized process detected: 'Kinito.exe'",
+                "[INFO] Extracting private_gallery...",
+                "[INFO] Sending logs to remote server...",
+                "[ERR] FAILED TO ABORT. SYSTEM OVERRIDE."
+            ];
+            
+            let i = 0;
+            const logContainer = document.getElementById('logs');
+            const interval = setInterval(() => {
+                const log = document.createElement('div');
+                log.innerText = logs[i % logs.length];
+                logContainer.appendChild(log);
+                i++;
+                
+                if (i > 10) document.getElementById('warning-text').style.display = 'block';
+                if (i > 50) logContainer.innerHTML = ""; // Clear logs to prevent lag
+            }, 800);
+        }
+    </script>
+</body>
+</html>
